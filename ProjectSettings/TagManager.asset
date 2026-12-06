@@ -10,6 +10,9 @@ TagManager:
   - PlayerBullet
   - GalagaPlayer
   - Enemy
+  - ExtraLife
+  - PowerUp
+  - PowerUp2
   layers:
   - Default
   - TransparentFX
@@ -17,7 +20,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - Ground
   - 
   - 
   - 
