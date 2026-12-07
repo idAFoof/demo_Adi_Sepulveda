@@ -12,10 +12,12 @@ public class PlatformerMovement : MonoBehaviour
     private Rigidbody2D rb;
 
     private bool isGrounded = false;
+    private bool onPlatform = false;
     private bool gettingKnockback = false;
     public Transform groundCheck;
     public float groundCheckRadius = .2f;
     public LayerMask groundLayer;
+    public LayerMask platformLayer;
     private Animator animator;
     private SpriteRenderer sprite;
     private Vector3 SpawnLocation;
@@ -47,9 +49,10 @@ public class PlatformerMovement : MonoBehaviour
         else if (rb.linearVelocity.x > 0) sprite.flipX = false;
 
         animator.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
-        animator.SetBool("isJumping", !isGrounded);
+        if(isGrounded || onPlatform) animator.SetBool("isJumping", false);
+        else animator.SetBool("isJumping", true);
 
-        if (Input.GetKey(KeyCode.Space) && isGrounded)
+        if (Input.GetKey(KeyCode.Space) && (isGrounded || onPlatform))
         {
             rb.linearVelocity = new Vector2(rb.linearVelocityX, jumpForce);
         }
@@ -63,6 +66,12 @@ public class PlatformerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        onPlatform = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, platformLayer);
+
+        Collider2D platform = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, platformLayer); ;
+        if (onPlatform) transform.SetParent(platform.transform);
+        else transform.SetParent(null);
+
         if (isGrounded) gettingKnockback = false;
 
     }
@@ -75,7 +84,7 @@ public class PlatformerMovement : MonoBehaviour
             Destroy(temp, 1.0f);
             Destroy(collision.gameObject);
         }
-        else if (collision.gameObject.CompareTag("Enemy") && isGrounded)
+        else if (collision.gameObject.CompareTag("Enemy") && (isGrounded || onPlatform))
         {
             gettingKnockback = true;
             if(collision.transform.position.x < transform.position.x)
