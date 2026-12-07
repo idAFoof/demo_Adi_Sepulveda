@@ -4,9 +4,13 @@ public class EnemyPatrol : MonoBehaviour
 {
     private Rigidbody2D rb;
     private SpriteRenderer sprite;
+    private Animator animator;
     public Transform pointLeft;
     public Transform pointRight;
     public float speed = 4;
+    public bool takingDamage = false;
+    public bool isDead = false;
+
     private Transform currentPoint;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -14,6 +18,7 @@ public class EnemyPatrol : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
         currentPoint = pointRight.transform;
     }
 
@@ -21,8 +26,17 @@ public class EnemyPatrol : MonoBehaviour
     void Update()
     {
         Vector2 point = currentPoint.position - transform.position;
-        if(currentPoint == pointRight) rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
-        else rb.linearVelocity = new Vector2(-speed, rb.linearVelocity.y);
+        if (!takingDamage)
+        {
+            if (currentPoint == pointRight) rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
+            else rb.linearVelocity = new Vector2(-speed, rb.linearVelocity.y);
+        }
+        else
+        {
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+        }
+
+        if (isDead) Destroy(gameObject);
 
         if (Mathf.Abs(transform.position.x - currentPoint.position.x) < 0.5f)
         {
@@ -38,5 +52,10 @@ public class EnemyPatrol : MonoBehaviour
             }
 
         }
+    }
+
+    public void GotHit()
+    {
+        animator.Play("enemy_death");
     }
 }
