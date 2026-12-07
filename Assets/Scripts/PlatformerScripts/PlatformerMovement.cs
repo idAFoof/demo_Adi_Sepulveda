@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class PlatformerMovement : MonoBehaviour
@@ -30,6 +31,7 @@ public class PlatformerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
         SpawnLocation = transform.position;
+
     }
 
     // Update is called once per frame
