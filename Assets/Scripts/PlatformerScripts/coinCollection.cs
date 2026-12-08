@@ -1,12 +1,12 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class coinCollection : MonoBehaviour
 {
-    private int coinVal = 0;
-    public int coins = 1;
-
     public TextMeshProUGUI coinCollect;
+    public int coinVal = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
@@ -16,12 +16,12 @@ public class coinCollection : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Coin"))
         {
-
-            coinVal += collision.GetComponent<coinCollection>().coins;
-            coinCollect.text = "Coins: " + coins;
+            coinCollect.text = "Coins: " + coinVal;
+            coinVal += 1;
         }
     }
+
 }
 

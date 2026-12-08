@@ -1,5 +1,7 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 public class PlatformerMovement : MonoBehaviour
 {
@@ -24,12 +26,21 @@ public class PlatformerMovement : MonoBehaviour
     private Vector3 SpawnLocation;
     public GameObject SFXPlayer;
 
+    public GameObject qBlock;
+
+    public TextMeshProUGUI coinCollect;
+    private int coinVal = 0;
+    public int coins = +1;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
+        coinVal = GetComponent<coinCollection>().coinVal;
+        qBlock = GameObject.Find("MysteryBlock");
+
         SpawnLocation = transform.position;
 
     }
@@ -85,17 +96,24 @@ public class PlatformerMovement : MonoBehaviour
             GameObject temp = Instantiate(SFXPlayer, transform.position, Quaternion.identity);
             Destroy(temp, 1.0f);
             Destroy(collision.gameObject);
+
         }
+            
         else if (collision.gameObject.CompareTag("Enemy") && (isGrounded || onPlatform))
         {
+
+
             gettingKnockback = true;
-            if(collision.transform.position.x < transform.position.x)
+            if (collision.transform.position.x < transform.position.x)
             {
                 rb.linearVelocity = new Vector2(knockbackForce, knockbackForce);
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
             }
+
             else
             {
                 rb.linearVelocity = new Vector2(-knockbackForce, knockbackForce);
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
             }
         }
     }

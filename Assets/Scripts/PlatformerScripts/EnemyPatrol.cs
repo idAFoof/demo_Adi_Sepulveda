@@ -10,6 +10,8 @@ public class EnemyPatrol : MonoBehaviour
     public float speed = 4;
     public bool takingDamage = false;
     public bool isDead = false;
+    public GameObject HurtSFX;
+
 
     private Transform currentPoint;
 
@@ -36,7 +38,12 @@ public class EnemyPatrol : MonoBehaviour
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         }
 
-        if (isDead) Destroy(gameObject);
+        if (isDead)
+        {
+            GameObject temp = Instantiate(HurtSFX, transform.position, Quaternion.identity);
+            Destroy(temp, 1.0f);
+            Destroy(gameObject);
+        }
 
         if (Mathf.Abs(transform.position.x - currentPoint.position.x) < 0.5f)
         {

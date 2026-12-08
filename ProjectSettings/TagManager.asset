@@ -14,6 +14,7 @@ TagManager:
   - PowerUp
   - PowerUp2
   - Coin
+  - MysteryBlock
   layers:
   - Default
   - TransparentFX
